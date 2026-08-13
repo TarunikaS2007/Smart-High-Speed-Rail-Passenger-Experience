@@ -1,0 +1,7 @@
+route,passenger_count,avg_ticket_price,wait_time_minutes,on_time_rate,satisfaction_score,service_rating
+Tokyo-to-Osaka,1200,72.50,18,Yes,4.7,Excellent
+Kyoto-to-Fukuoka,980,68.25,22,Yes,4.5,Good
+Nagoya-to-Hiroshima,760,60.00,15,No,3.9,Average
+Sapporo-to-Tokyo,1430,85.75,28,Yes,4.8,Excellent
+Osaka-to-Nagoya,890,58.40,17,Yes,4.4,Good
+Sendai-to-Tokyo,640,54.10,20,No,3.6,Average

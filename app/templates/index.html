@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart High-Speed Rail Passenger Experience</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Rail Operations Intelligence</p>
+        <h1>Smart High-Speed Rail Passenger Experience</h1>
+      </div>
+      <div class="status-pill">Live service overview</div>
+    </header>
+
+    <main class="container">
+      <section class="stats-grid">
+        <article class="stat-card accent-blue">
+          <span>Total passengers</span>
+          <strong>{{ stats.total_passengers }}</strong>
+        </article>
+        <article class="stat-card accent-green">
+          <span>Avg. satisfaction</span>
+          <strong>{{ stats.avg_satisfaction }} / 5</strong>
+        </article>
+        <article class="stat-card accent-gold">
+          <span>Avg. wait time</span>
+          <strong>{{ stats.avg_wait_time }} min</strong>
+        </article>
+        <article class="stat-card accent-purple">
+          <span>On-time rate</span>
+          <strong>{{ stats.on_time_rate }}%</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Passenger Experience Snapshot</h2>
+          <button class="filter-button" type="button">Refresh view</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Passengers</th>
+              <th>Avg. ticket price</th>
+              <th>Wait time</th>
+              <th>On time</th>
+              <th>Satisfaction</th>
+              <th>Service rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for passenger in passengers %}
+            <tr>
+              <td>{{ passenger.route }}</td>
+              <td>{{ passenger.passenger_count }}</td>
+              <td>${{ "%.2f"|format(passenger.avg_ticket_price) }}</td>
+              <td>{{ passenger.wait_time_minutes }} min</td>
+              <td>{{ passenger.on_time_rate }}</td>
+              <td>{{ passenger.satisfaction_score }} / 5</td>
+              <td>{{ passenger.service_rating }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
